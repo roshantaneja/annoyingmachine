@@ -1,0 +1,17 @@
+[Unit]
+Description=Desktop Stream and Light Control Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/desktop-stream
+ExecStart=/usr/bin/python3 /home/pi/desktop-stream/app.py
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=desktop-stream
+
+[Install]
+WantedBy=multi-user.target 
